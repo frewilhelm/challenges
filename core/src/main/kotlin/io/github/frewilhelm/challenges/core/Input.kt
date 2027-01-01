@@ -127,6 +127,12 @@ fun ChallengeInput.toChallenge(
     )
 }
 
+/** The input must have no [problems]. */
+fun EntryInput.toEntry(id: Long): Entry {
+    require(problems(POSSIBLE_DATES).isEmpty()) { "The input has problems" }
+    return Entry(id = id, date = date!!, amount = amount!!, note = note.trim())
+}
+
 private fun lengthProblem(text: String, max: Int) = Problem.TOO_LONG.takeIf { text.length > max }
 
 private fun amountProblem(amount: Long?) = when {
