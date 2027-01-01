@@ -91,7 +91,7 @@ few thousand entries to expect, and simpler than a database.
 - A save writes a new file and then replaces the old one (Android's
   `AtomicFile`), so a crash does not leave half a file.
 - The app reads all older format versions and refuses newer ones.
-- If the file cannot be read, the app says so and offers an import. It does not
+- If the file is broken, the app says so and offers an import. It does not
   overwrite the file on its own.
 
 **Export and import:** an export is an unencrypted copy of this file, saved with
@@ -161,13 +161,15 @@ How it works:
 The app has no server, no account and no network access. What remains is the
 import and the phone itself.
 
-- **Import:** the file is not trusted. Its size is checked before reading, and
-  its content goes through the same checks as typed input. A single error
+- **Import:** the file is not trusted. Files over 10 MB are refused, and
+  the content goes through the same checks as typed input. A single error
   rejects the whole file, and the existing data stays as it is. Only the limits
   for the dates of entries do not apply. Otherwise the app could reject its own
   export, for example after the end of a challenge was moved.
 - **Release build:** this is the one for daily use. A development build lets a
-  computer connected for debugging read the data.
+  computer connected for debugging read the data. It has its own ID
+  (`io.github.frewilhelm.challenges.dev`), so both can be installed and never
+  share data.
 
 Two risks are accepted. Pinned libraries get no automatic security fixes, which
 matters little without network access. And there is no extra lock in the app,
@@ -186,6 +188,10 @@ Gradle builds the app. All versions are pinned: libraries and plugins in
   every merge to `main`. This builds the app, runs all tests and lint, Android's
   own code check. The workflow has read access only and no secrets, because the
   signed release is not built there.
+- **Release:** `release.sh` builds it on a computer and signs it. It asks for the
+  password of the key, so neither is stored in the repository. Android only
+  installs an update that is signed with the same key. If the key is lost, the
+  app has to be uninstalled first, which deletes its data. An export saves it.
 
 ## Tests
 

@@ -18,7 +18,19 @@ android {
         minSdk = 37
         targetSdk = 37
         versionCode = 1
-        versionName = "0.1"
+        versionName = "0.9"
+    }
+
+    buildTypes {
+        debug {
+            // Can be installed next to the app for daily use and has its own data
+            applicationIdSuffix = ".dev"
+        }
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+        }
     }
 
     lint {

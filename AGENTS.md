@@ -15,7 +15,8 @@ request.
 | :- | :- |
 | `./gradlew build` | Everything the CI runs: builds the app, all tests, lint |
 | `./gradlew :core:test` | Only the tests of the logic, takes seconds |
-| `./gradlew :app:installDebug` | Installs the app on the connected phone |
+| `./gradlew :app:installDebug` | Installs the development version ("Challenges Dev") on the connected phone |
+| `./release.sh` | Builds and signs the app for daily use. Needs the key and its password, so the user runs it |
 
 Gradle needs JDK 21 and the Android SDK. Its folder is in `local.properties`
 (`sdk.dir=...`), which is not in the repository, or in `ANDROID_HOME`.

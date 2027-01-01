@@ -75,6 +75,8 @@ One tap logs 1 for today. What the button does depends on the challenge:
 - The amount is selected when the form opens. Typing replaces it, so 5.2 does
   not become 15.2. Comma and point both work.
 - Closing a form with unsaved changes asks first.
+- An import asks first and says how many challenges will be replaced, and by how
+  many.
 - Deleting a challenge asks first and says how many entries it has. Archive and
   Delete are in the menu of the challenge, away from the form.
 

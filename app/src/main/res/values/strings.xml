@@ -4,7 +4,7 @@
 
     <!-- Start screen -->
     <string name="no_challenges">No challenges yet.</string>
-    <string name="data_broken">Your data could not be read. The file was left as it is.</string>
+    <string name="data_broken">Your data could not be read. The file was left as it is. If you have an export, you can import it.</string>
     <string name="data_too_new">Your data was saved by a newer version of this app. Install that version to use it.</string>
 
     <!-- Progress. The number before this one is larger: "21 of 52 workouts" -->
@@ -116,6 +116,19 @@
     <string name="problem_milestone_taken">There is already a milestone on this day.</string>
     <string name="problem_milestone_target">Must be below the target.</string>
     <string name="problem_milestone_order">Must be higher than the milestone before it.</string>
+
+    <!-- Export and import -->
+    <string name="export">Export</string>
+    <string name="exported">Exported. The file is not encrypted.</string>
+    <string name="export_failed">The file could not be written.</string>
+    <string name="import_">Import</string>
+    <string name="import_question">Replace all data?</string>
+    <string name="import_text">Everything in the app will be replaced with the content of the file. Challenges now: %1$d. In the file: %2$d.</string>
+    <string name="import_text_broken">The data that could not be read will be replaced with the content of the file. Challenges in the file: %1$d.</string>
+    <string name="import_replace">Replace</string>
+    <string name="imported">Imported</string>
+    <string name="import_broken">This file could not be read. Is it an export of this app? Nothing was changed.</string>
+    <string name="import_too_new">This file is from a newer version of this app. Nothing was changed.</string>
 
     <!-- General -->
     <string name="ok">OK</string>

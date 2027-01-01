@@ -37,6 +37,8 @@ fun App(store: Store, today: LocalDate, updateToday: () -> LocalDate) {
     val snackbar = remember { SnackbarHostState() }
     val messages = remember(texts) { Messages(snackbar, scope, store, texts) }
     val startList = rememberLazyListState()
+    val export = rememberExport(store, today, messages)
+    val import = rememberImport(store, messages)
 
     var wanted by rememberSaveable { mutableStateOf(Screen.START) }
     /** The challenge on the screen, null for a new one */
@@ -104,6 +106,8 @@ fun App(store: Store, today: LocalDate, updateToday: () -> LocalDate) {
                 listState = startList,
                 onNew = { openForm(null) },
                 onOpenArchive = { wanted = Screen.ARCHIVE },
+                onExport = export,
+                onImport = import,
                 onOpen = { openChallenge(it.id) },
                 onLog = { if (it.isMeasured && !it.isSingle) openEntry(it, null) else logOne(it) },
                 onArchive = { setArchived(it, true) },
@@ -186,7 +190,7 @@ fun App(store: Store, today: LocalDate, updateToday: () -> LocalDate) {
 }
 
 /** The messages at the bottom of the screen. A new one replaces the old one. */
-private class Messages(
+class Messages(
     private val snackbar: SnackbarHostState,
     private val scope: CoroutineScope,
     private val store: Store,
@@ -198,6 +202,13 @@ private class Messages(
         job?.cancel()
     }
 
+    fun show(text: Int) {
+        close()
+        job = scope.launch { snackbar.showSnackbar(texts.get(text), duration = SnackbarDuration.Long) }
+    }
+
+    fun changed(saved: Boolean, text: Int) = changed(saved, texts.get(text))
+
     /** Says what has changed and offers to undo it, or that it could not be saved. */
     fun changed(saved: Boolean, text: String) {
         close()
@@ -205,7 +216,7 @@ private class Messages(
             val undone = if (saved) {
                 val result = snackbar.showSnackbar(
                     message = text,
-                    actionLabel = texts.get(R.string.undo),
+                    actionLabel = if (store.canUndo) texts.get(R.string.undo) else null,
                     duration = SnackbarDuration.Long,
                 )
                 result != SnackbarResult.ActionPerformed || store.undo()
