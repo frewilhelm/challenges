@@ -42,6 +42,8 @@ dependencies {
     implementation(libs.compose.material3)
 
     testImplementation(libs.junit)
+    // Android has its own version of it, which does not run on a computer
+    testImplementation(libs.org.json)
 }
 
 // Version 9.5.3 of the Android Gradle plugin does not notice when only the
