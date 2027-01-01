@@ -92,7 +92,7 @@ class InputTest {
             withMilestones(26 * ONE to "2027-06-30", 26 * ONE to "2027-09-30").problems(),
         )
         assertEquals(
-            mapOf(Field.MilestoneTarget(1) to Problem.NOT_ABOVE_PREVIOUS),
+            mapOf(Field.MilestoneDate(1) to Problem.DATE_TAKEN),
             withMilestones(26 * ONE to "2027-06-30", 30 * ONE to "2027-06-30").problems(),
         )
     }

@@ -47,6 +47,7 @@ enum class Problem {
     NOT_ABOVE_ZERO,
     TOO_HIGH,
     DATE_NOT_ALLOWED,
+    DATE_TAKEN,
     BEFORE_START,
     NOT_BELOW_TARGET,
     NOT_ABOVE_PREVIOUS,
@@ -63,13 +64,16 @@ fun parseAmount(text: String): Long? {
     return whole.toLong() * ONE + decimals.padEnd(2, '0').toLong()
 }
 
-/** Everything that is wrong, at most one problem per field. Empty if it can be saved. */
+/**
+ * Everything that is wrong, at most one problem per field and in the order of the
+ * form. Empty if it can be saved.
+ */
 fun ChallengeInput.problems(): Map<Field, Problem> = buildMap {
     val add = { field: Field, problem: Problem? -> if (problem != null) putIfAbsent(field, problem) }
 
     add(Field.Name, if (name.isBlank()) Problem.MISSING else lengthProblem(name, MAX_NAME_LENGTH))
-    add(Field.Unit, lengthProblem(unit, MAX_UNIT_LENGTH))
     add(Field.Target, amountProblem(target))
+    add(Field.Unit, lengthProblem(unit, MAX_UNIT_LENGTH))
     add(Field.Start, dateProblem(start, POSSIBLE_DATES))
     add(Field.End, dateProblem(end, POSSIBLE_DATES))
     if (start != null && end != null && end < start) add(Field.End, Problem.BEFORE_START)
@@ -88,7 +92,9 @@ fun ChallengeInput.problems(): Map<Field, Problem> = buildMap {
         .filter { it.value.target != null && it.value.date != null }
         .sortedBy { it.value.date }
     for ((previous, next) in byDate.zipWithNext()) {
-        if (next.value.target!! <= previous.value.target!! || next.value.date == previous.value.date) {
+        if (next.value.date == previous.value.date) {
+            add(Field.MilestoneDate(next.index), Problem.DATE_TAKEN)
+        } else if (next.value.target!! <= previous.value.target!!) {
             add(Field.MilestoneTarget(next.index), Problem.NOT_ABOVE_PREVIOUS)
         }
     }
