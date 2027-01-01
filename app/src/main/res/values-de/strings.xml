@@ -34,6 +34,51 @@
     <string name="date">Datum</string>
     <string name="note">Notiz (optional)</string>
 
+    <!-- Screen of a challenge -->
+    <string name="back">Zurück</string>
+    <string name="more">Mehr</string>
+    <string name="ends_today">endet heute</string>
+    <plurals name="days_left">
+        <item quantity="one">noch %1$d Tag</item>
+        <item quantity="other">noch %1$d Tage</item>
+    </plurals>
+    <string name="log_one_button">1 eintragen</string>
+    <string name="log_other">Menge, Datum oder Notiz</string>
+    <string name="log_unit">%1$s eintragen</string>
+    <string name="log_late">Nachträglich eintragen</string>
+    <string name="mark_done_button">Als geschafft markieren</string>
+    <string name="mark_done_late">Vor dem Ende geschafft</string>
+    <!-- Follows directly after the amount: "26 workouts by 30 June" -->
+    <string name="milestone_by">\u0020bis %1$s</string>
+    <string name="milestone_reached">Erreicht</string>
+    <string name="milestone_overdue">Überfällig</string>
+    <string name="milestone_to_go">noch %1$s</string>
+    <string name="entries">Einträge</string>
+    <string name="entries_none">Noch nichts eingetragen.</string>
+    <string name="entries_all">Alle %1$d anzeigen</string>
+    <string name="edit_entry">Eintrag bearbeiten</string>
+    <string name="entry_changed">Eintrag geändert</string>
+    <string name="entry_deleted">Eintrag gelöscht</string>
+    <string name="delete">Löschen</string>
+    <string name="delete_question">Diese Challenge löschen?</string>
+    <string name="delete_text">%1$s wird gelöscht.</string>
+    <plurals name="delete_text_entries">
+        <item quantity="one">%1$s und der Eintrag dazu werden gelöscht.</item>
+        <item quantity="other">%1$s und die %2$d Einträge dazu werden gelöscht.</item>
+    </plurals>
+    <string name="challenge_deleted">Challenge gelöscht</string>
+
+    <!-- Archive -->
+    <string name="archive">Archivieren</string>
+    <string name="archive_challenge">Archivieren: %1$s</string>
+    <string name="challenge_archived">%1$s: archiviert</string>
+    <string name="restore">Zurückholen</string>
+    <string name="restore_challenge">Zurückholen: %1$s</string>
+    <string name="challenge_restored">%1$s: zurückgeholt</string>
+    <string name="archived">Archiv</string>
+    <string name="archived_count">Archiv (%1$d)</string>
+    <string name="archived_none">Nichts archiviert. Archivierte Challenges bekommen keine Erinnerungen.</string>
+
     <!-- Form of a challenge -->
     <string name="new_challenge">Neue Challenge</string>
     <string name="edit_challenge">Challenge bearbeiten</string>

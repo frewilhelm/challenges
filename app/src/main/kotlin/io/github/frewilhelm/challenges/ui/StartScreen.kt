@@ -4,7 +4,6 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -15,6 +14,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -25,6 +25,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -35,19 +36,16 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.frewilhelm.challenges.R
 import io.github.frewilhelm.challenges.core.Challenge
 import io.github.frewilhelm.challenges.core.entryDates
 import io.github.frewilhelm.challenges.core.isDone
+import io.github.frewilhelm.challenges.core.isFinished
 import io.github.frewilhelm.challenges.core.isMeasured
 import io.github.frewilhelm.challenges.core.isSingle
-import io.github.frewilhelm.challenges.core.progress
 import io.github.frewilhelm.challenges.storage.ReadResult
 import java.time.LocalDate
 
@@ -55,11 +53,15 @@ import java.time.LocalDate
 fun StartScreen(
     challenges: List<Challenge>,
     problem: ReadResult?,
+    archivedCount: Int,
     today: LocalDate,
     padding: PaddingValues,
+    listState: LazyListState,
     onNew: () -> Unit,
+    onOpenArchive: () -> Unit,
     onOpen: (Challenge) -> Unit,
     onLog: (Challenge) -> Unit,
+    onArchive: (Challenge) -> Unit,
 ) {
     Column(Modifier.fillMaxSize().padding(padding)) {
         Row(
@@ -83,6 +85,7 @@ fun StartScreen(
                 IconButton(onClick = onNew) {
                     Icon(painterResource(R.drawable.ic_add), stringResource(R.string.new_challenge))
                 }
+                MoreMenu(stringResource(R.string.archived_count, archivedCount) to onOpenArchive)
             }
         }
         when {
@@ -99,12 +102,19 @@ fun StartScreen(
                 }
             }
             else -> LazyColumn(
+                state = listState,
                 // The space at the bottom keeps the last card clear of the "Undo" message
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 88.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 items(challenges, key = { it.id }) { challenge ->
-                    ChallengeCard(challenge, today, onOpen = { onOpen(challenge) }, onLog = { onLog(challenge) })
+                    ChallengeCard(
+                        challenge = challenge,
+                        today = today,
+                        onOpen = { onOpen(challenge) },
+                        onLog = { onLog(challenge) },
+                        onArchive = { onArchive(challenge) },
+                    )
                 }
             }
         }
@@ -112,8 +122,14 @@ fun StartScreen(
 }
 
 @Composable
-private fun ChallengeCard(challenge: Challenge, today: LocalDate, onOpen: () -> Unit, onLog: () -> Unit) {
-    val texts = rememberTexts()
+private fun ChallengeCard(
+    challenge: Challenge,
+    today: LocalDate,
+    onOpen: () -> Unit,
+    onLog: () -> Unit,
+    onArchive: () -> Unit,
+) {
+    val finished = challenge.isFinished(today)
     val colors = MaterialTheme.colorScheme
     val typography = MaterialTheme.typography
     Card(
@@ -121,20 +137,13 @@ private fun ChallengeCard(challenge: Challenge, today: LocalDate, onOpen: () -> 
         shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(containerColor = colors.surfaceContainer),
     ) {
-        Column(Modifier.padding(16.dp)) {
+        // "Archive" brings its own space below it
+        Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = if (finished) 0.dp else 16.dp)) {
             Row(Modifier.heightIn(min = 60.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Column(Modifier.weight(1f)) {
                     Text(challenge.name, style = typography.titleMedium.copy(fontSize = 18.sp))
                     if (!challenge.isSingle) {
-                        Text(
-                            buildAnnotatedString {
-                                withStyle(SpanStyle(fontSize = typography.headlineSmall.fontSize, fontWeight = FontWeight.Bold)) {
-                                    append(texts.amount(challenge.progress))
-                                }
-                                append(texts.ofTarget(challenge))
-                            },
-                            style = typography.bodyLarge.copy(lineHeight = typography.headlineSmall.lineHeight),
-                        )
+                        Count(challenge, numberStyle = typography.headlineSmall)
                     }
                 }
                 LogButton(challenge, today, onLog)
@@ -143,18 +152,18 @@ private fun ChallengeCard(challenge: Challenge, today: LocalDate, onOpen: () -> 
                 Spacer(Modifier.height(11.dp))
                 Bar(challenge, today, background = colors.surfaceContainer)
             }
-            FlowRow(
-                horizontalArrangement = Arrangement.SpaceBetween,
-                modifier = Modifier.fillMaxWidth().padding(top = 7.dp),
-            ) {
-                Text(
-                    text = texts.state(challenge, today, colors),
-                    style = typography.bodyMedium,
-                    color = colors.onSurfaceVariant,
-                    modifier = Modifier.padding(end = 12.dp),
-                )
-                texts.lastEntry(challenge, today)?.let {
-                    Text(it, style = typography.bodyMedium, color = colors.onSurfaceVariant)
+            StateLine(challenge, today, Modifier.padding(top = if (finished) 0.dp else 7.dp)) {
+                if (finished) {
+                    val label = stringResource(R.string.archive_challenge, challenge.name)
+                    TextButton(
+                        onClick = onArchive,
+                        contentPadding = PaddingValues(start = 12.dp),
+                        modifier = Modifier.semantics { contentDescription = label },
+                    ) {
+                        Text(stringResource(R.string.archive))
+                    }
+                } else {
+                    rememberTexts().lastEntry(challenge, today)?.let { SmallText(it) }
                 }
             }
         }

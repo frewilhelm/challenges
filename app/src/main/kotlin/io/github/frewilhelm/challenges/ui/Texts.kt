@@ -16,8 +16,11 @@ import androidx.compose.ui.text.withStyle
 import io.github.frewilhelm.challenges.R
 import io.github.frewilhelm.challenges.core.Challenge
 import io.github.frewilhelm.challenges.core.Field
+import io.github.frewilhelm.challenges.core.Milestone
+import io.github.frewilhelm.challenges.core.MilestoneState
 import io.github.frewilhelm.challenges.core.Problem
 import io.github.frewilhelm.challenges.core.State
+import io.github.frewilhelm.challenges.core.daysLeft
 import io.github.frewilhelm.challenges.core.isSingle
 import io.github.frewilhelm.challenges.core.progress
 import io.github.frewilhelm.challenges.core.state
@@ -107,6 +110,22 @@ class Texts(private val resources: Resources) {
                 else -> get(R.string.last_entry, shortDay(last, today))
             }
         else -> null
+    }
+
+    fun daysLeft(challenge: Challenge, today: LocalDate): String? = challenge.daysLeft(today)?.let {
+        if (it == 0L) get(R.string.ends_today) else resources.getQuantityString(R.plurals.days_left, it.toInt(), it.toInt())
+    }
+
+    fun state(challenge: Challenge, milestone: Milestone, today: LocalDate): String =
+        when (challenge.state(milestone, today)) {
+            MilestoneState.REACHED -> get(R.string.milestone_reached)
+            MilestoneState.OVERDUE -> get(R.string.milestone_overdue)
+            MilestoneState.OPEN -> get(R.string.milestone_to_go, amount(milestone.target - challenge.progress))
+        }
+
+    fun deleteQuestion(challenge: Challenge): String = when (val count = challenge.entries.size) {
+        0 -> get(R.string.delete_text, challenge.name)
+        else -> resources.getQuantityString(R.plurals.delete_text_entries, count, challenge.name, count)
     }
 
     fun problem(field: Field, problem: Problem): String = get(
