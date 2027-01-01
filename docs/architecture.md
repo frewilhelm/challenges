@@ -1,6 +1,7 @@
 # Architecture
 
-How the app is built, and why. The [goal](goal.md) says what it does.
+How the app is built, and why. The [goal](goal.md) says what it does, the
+[design](design.md) how it looks and behaves.
 
 ## Overview
 
@@ -33,14 +34,16 @@ Challenge     id, name, target, unit, start, end, archived
   Entry       id, date, amount, note
 ```
 
-- `unit` and `note` are optional.
+- `unit` is `km`, `hours`, `pages` or the user's own word, which can be empty.
+  For the first three, the app asks for the amount instead of logging 1.
+- `note` is optional.
 - Dates are calendar days without a time, so time zones do not matter.
 - Amounts are whole numbers of hundredths: 1 workout is 100, 5.2 km is 520.
   Adding up decimal numbers would cause rounding errors.
 - Milestones lie between start and end. A later one has a higher target, and all
   are below the target of the challenge.
-- A new entry is dated between the start and end of its challenge, and not
-  in the future.
+- An entry is dated between the start and end of its challenge, and not in the
+  future. This is checked only when the date is new or changed.
 - Start and end can be changed at any time. Existing entries still count, and a
   milestone outside the new dates has to be changed first.
 - Archiving hides a challenge and stops its reminders. Deleting removes it with
@@ -50,10 +53,11 @@ Progress, pace and state are never stored, only calculated. Correcting an old
 entry therefore corrects everything that depends on it.
 
 - **Progress:** the sum of all entries, compared to the target.
-- **Pace:** where the progress should be today. It rises evenly from the start
+- **Pace:** where the progress should be by now. It rises evenly from the start
   to the first milestone, from there to the next one, and finally to the target
-  at the end. It is rounded down to a whole number. 52 workouts in 2027 without
-  milestones means 25 by 30 June. A target of 1 has no pace.
+  at the end. It is rounded down to a whole number. Only days that are over
+  count, so a new challenge starts at 0. For 52 workouts in 2027 without
+  milestones, the pace on 30 June is 25. A target of 1 has no pace.
 - **Behind:** the progress is lower than the pace.
 - **Milestone:** reached when the progress is at least its target, overdue when
   its date has passed before that.
@@ -101,17 +105,24 @@ the way back.
 ## Screens
 
 - **Challenges:** the start screen. Shows each challenge with its progress and
-  pace, and a button that logs 1. Archived challenges, export and import are
-  reached from here. If notifications are off, it says so and lets the user turn
-  them on.
+  pace, and a button to log progress while it is running. Archived challenges,
+  export and import are reached from here. If notifications are off, it says so
+  and lets the user turn them on.
 - **Challenge:** progress, milestones and entries of one challenge. Entries can
-  be added with another amount, date or note, corrected and deleted.
-- **Edit challenge:** create, change, archive or delete a challenge, and set its
-  milestones.
+  be added with another amount, date or note, corrected and deleted. The
+  challenge can be archived or deleted.
+- **Edit challenge:** create or change a challenge and its milestones.
 
 One object, the store, holds all data. Screens show what is in the store and
 call it to make changes, and the store saves the file. With three screens, this
 needs no navigation or dependency injection library.
+
+- **Undo:** the store keeps the data as it was before the last change, also
+  before an import, and can go back to it.
+- **Today:** the app reads the date again when it comes back to the screen and
+  when something is logged, so it is right even if it stayed open overnight.
+- **Texts:** they are in Android's text files, one per language. `core` contains
+  none. It returns a state such as "behind by 2", and `app` puts it into words.
 
 ## Reminders
 
@@ -122,7 +133,7 @@ notification with those that need attention:
   check. 52 workouts can come up every week, 5 books only about every ten weeks.
 - Every challenge that is not done is listed once more one month before its end.
   Without this, the last of 5 books would never come up, because the pace only
-  reaches 5 on the last day.
+  reaches 5 when the year is over.
 - A challenge with a target of 1 is also listed halfway through.
 
 How it works:
