@@ -3,7 +3,7 @@ An app to track your own challenges
 
 ## License
 
-Copyright (C) 2027 Frederic Wilhelm
+Copyright (C) 2027 frewilhelm
 
 Challenges is licensed under the
 [GNU General Public License, version 3](LICENSE). You may use, change and share
