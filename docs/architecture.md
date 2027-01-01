@@ -46,6 +46,8 @@ Challenge     id, name, target, unit, start, end, archived
   future. This is checked only when the date is new or changed.
 - Start and end can be changed at any time. Existing entries still count, and a
   milestone outside the new dates has to be changed first.
+- Names, units and notes have a maximum length and numbers a maximum size, far
+  above normal use. This keeps the calculations safe from broken imports.
 - Archiving hides a challenge and stops its reminders. Deleting removes it with
   all its entries, after a confirmation.
 
