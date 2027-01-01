@@ -21,20 +21,21 @@ with its own date: "26 workouts by 30 June".
 
 ## Version 1
 
-- Create, edit and archive challenges.
+- Create, edit, archive and delete challenges.
 - Log an entry with one tap, and correct or delete it later.
 - See the progress: what is done, what is left, and whether you are on pace.
 - Add milestones to a challenge.
 - Export all data to a file and import it again.
-- Get a reminder as a notification when the date of a milestone or the end of a
-  challenge is close. This is built last; the app is useful without it.
+- Get a reminder as a notification when you fall behind. This is built last; the
+  app is useful without it.
 
 ## Low maintenance
 
 The app should keep working when nobody touches the repository for a year or
 more.
 
-- No server, no account and no network access. All data stays on the device.
+- No server, no account and no network access. Data leaves the device only as an
+  export, or in Android's backup, encrypted so that Google cannot read it.
 - As few dependencies as possible. Use what Android ships first; anything else
   needs a reason.
 - Versions are pinned and updated only when there is a reason to.
