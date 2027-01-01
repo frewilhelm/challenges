@@ -174,13 +174,16 @@ because the screen lock of the phone protects the data.
 ## Build
 
 Gradle builds the app. All versions are pinned: libraries and plugins in
-`gradle/libs.versions.toml`, Gradle itself in its wrapper. Android 17 needs
-version 9.6 or newer of the Android Gradle plugin.
+`gradle/libs.versions.toml`, Gradle itself in its wrapper.
 
 - **In the app:** only Kotlin and Compose. JSON, alarms and notifications are
   part of Android.
 - **In tests only:** JUnit, and the `org.json` library, because Android's own
   version of it does not run on a computer.
+- **CI:** GitHub Actions runs `./gradlew build` for every pull request and after
+  every merge to `main`. This builds the app, runs all tests and lint, Android's
+  own code check. The workflow has read access only and no secrets, because the
+  signed release is not built there.
 
 ## Tests
 

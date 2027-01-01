@@ -1,0 +1,13 @@
+# Build output
+.gradle/
+.kotlin/
+build/
+
+# Settings of this computer
+.idea/
+local.properties
+
+# The key that signs the app must never be in the repository
+*.jks
+*.keystore
+keystore.properties
