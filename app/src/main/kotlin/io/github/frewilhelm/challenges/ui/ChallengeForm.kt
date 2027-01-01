@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.relocation.BringIntoViewRequester
@@ -125,20 +124,13 @@ fun ChallengeForm(
     BackHandler(onBack = close)
 
     Column(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding()) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-            modifier = Modifier.heightIn(min = 64.dp).padding(start = 4.dp, end = 16.dp),
+        Header(
+            icon = R.drawable.ic_close,
+            iconLabel = stringResource(R.string.close),
+            onIcon = close,
+            title = stringResource(if (challenge == null) R.string.new_challenge else R.string.edit_challenge),
         ) {
-            IconButton(onClick = close) {
-                Icon(painterResource(R.drawable.ic_close), stringResource(R.string.close))
-            }
-            Text(
-                text = stringResource(if (challenge == null) R.string.new_challenge else R.string.edit_challenge),
-                style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.weight(1f).semantics { heading() },
-            )
-            Button(onClick = save) { Text(stringResource(R.string.save)) }
+            Button(onClick = save, modifier = Modifier.padding(end = 8.dp)) { Text(stringResource(R.string.save)) }
         }
         Column(
             verticalArrangement = Arrangement.spacedBy(12.dp),

@@ -3,6 +3,7 @@ package io.github.frewilhelm.challenges.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -35,33 +36,80 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import io.github.frewilhelm.challenges.R
 import io.github.frewilhelm.challenges.core.Challenge
+import io.github.frewilhelm.challenges.core.Entry
 import io.github.frewilhelm.challenges.core.EntryInput
 import io.github.frewilhelm.challenges.core.Field
 import io.github.frewilhelm.challenges.core.ONE
 import io.github.frewilhelm.challenges.core.entryDates
 import io.github.frewilhelm.challenges.core.isMeasured
+import io.github.frewilhelm.challenges.core.isSingle
 import io.github.frewilhelm.challenges.core.parseAmount
 import io.github.frewilhelm.challenges.core.problems
 import java.time.LocalDate
 
-/** Asks for the amount, date and note of a new entry. */
+/** Asks for the amount, date and note of a new entry, or changes [entry]. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun EntrySheet(challenge: Challenge, today: LocalDate, onClose: () -> Unit, onSave: (EntryInput) -> Unit) {
+fun EntrySheet(
+    challenge: Challenge,
+    entry: Entry?,
+    today: LocalDate,
+    onClose: () -> Unit,
+    onSave: (EntryInput) -> Unit,
+    onDelete: () -> Unit,
+) {
     val texts = rememberTexts()
     val allowed = challenge.entryDates(today)
     var amount by rememberSaveable(stateSaver = TextFieldValue.Saver) {
-        val text = if (challenge.isMeasured) "" else texts.amountToEdit(ONE)
+        val text = when {
+            entry != null -> texts.amountToEdit(entry.amount)
+            challenge.isMeasured && !challenge.isSingle -> ""
+            else -> texts.amountToEdit(ONE)
+        }
         // All of it is selected, so that typing replaces it
         mutableStateOf(TextFieldValue(text, TextRange(0, text.length)))
     }
-    var date by rememberSaveable { mutableStateOf(allowed.endInclusive) }
-    var note by rememberSaveable { mutableStateOf("") }
+    var date by rememberSaveable { mutableStateOf(entry?.date ?: allowed.endInclusive) }
+    var note by rememberSaveable { mutableStateOf(entry?.note ?: "") }
     var saveTried by rememberSaveable { mutableStateOf(false) }
 
     val input = EntryInput(parseAmount(amount.text), date, note)
-    val problems = input.problems(allowed)
+    val problems = input.problems(allowed, oldDate = entry?.date)
     fun problem(field: Field) = problems[field]?.takeIf { saveTried }?.let { texts.problem(field, it) }
+
+    @Composable
+    fun Amount(modifier: Modifier) {
+        val focus = remember { FocusRequester() }
+        LaunchedEffect(Unit) { focus.requestFocus() }
+        OutlinedTextField(
+            value = amount,
+            onValueChange = { amount = it },
+            label = {
+                Text(
+                    if (challenge.unit.isEmpty()) {
+                        stringResource(R.string.amount)
+                    } else {
+                        stringResource(R.string.amount_in, texts.unit(challenge.unit))
+                    },
+                )
+            },
+            singleLine = true,
+            isError = problem(Field.Amount) != null,
+            supportingText = problem(Field.Amount)?.let { { Text(it) } },
+            keyboardOptions = keyboard(number = true),
+            modifier = modifier.fillMaxWidth().focusRequester(focus),
+        )
+    }
+
+    @Composable
+    fun Date(modifier: Modifier) = DateField(
+        label = stringResource(R.string.date),
+        date = date,
+        allowed = allowed,
+        onPick = { date = it },
+        problem = problem(Field.Date),
+        modifier = modifier,
+    )
 
     ModalBottomSheet(
         onDismissRequest = onClose,
@@ -74,45 +122,23 @@ fun EntrySheet(challenge: Challenge, today: LocalDate, onClose: () -> Unit, onSa
             verticalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 24.dp),
         ) {
-            Text(
-                text = stringResource(R.string.new_entry),
-                style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.semantics { heading() },
-            )
-            SideBySide(
-                first = { modifier ->
-                    val focus = remember { FocusRequester() }
-                    LaunchedEffect(Unit) { focus.requestFocus() }
-                    OutlinedTextField(
-                        value = amount,
-                        onValueChange = { amount = it },
-                        label = {
-                            Text(
-                                if (challenge.unit.isEmpty()) {
-                                    stringResource(R.string.amount)
-                                } else {
-                                    stringResource(R.string.amount_in, texts.unit(challenge.unit))
-                                },
-                            )
-                        },
-                        singleLine = true,
-                        isError = problem(Field.Amount) != null,
-                        supportingText = problem(Field.Amount)?.let { { Text(it) } },
-                        keyboardOptions = keyboard(number = true),
-                        modifier = modifier.fillMaxWidth().focusRequester(focus),
-                    )
-                },
-                second = { modifier ->
-                    DateField(
-                        label = stringResource(R.string.date),
-                        date = date,
-                        allowed = allowed,
-                        onPick = { date = it },
-                        problem = problem(Field.Date),
-                        modifier = modifier,
-                    )
-                },
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = stringResource(if (entry == null) R.string.new_entry else R.string.edit_entry),
+                    style = MaterialTheme.typography.titleLarge,
+                    modifier = Modifier.weight(1f).semantics { heading() },
+                )
+                if (entry != null) {
+                    TextButton(onClick = onDelete) {
+                        Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error)
+                    }
+                }
+            }
+            if (challenge.isSingle) {
+                Date(Modifier)
+            } else {
+                SideBySide(first = { Amount(it) }, second = { Date(it) })
+            }
             FormField(
                 label = stringResource(R.string.note),
                 value = note,

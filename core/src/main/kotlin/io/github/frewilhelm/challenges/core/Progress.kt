@@ -9,12 +9,18 @@ val Challenge.progress: Long
 val Challenge.isDone: Boolean
     get() = progress >= target
 
+/** Done or over, so it can be archived. */
+fun Challenge.isFinished(today: LocalDate): Boolean = isDone || today > end
+
 /** A target of 1 is either done or not done, so it has no pace. */
 val Challenge.isSingle: Boolean
     get() = target == ONE
 
 /** The days an entry can be dated: within the challenge and not in the future. */
 fun Challenge.entryDates(today: LocalDate): ClosedRange<LocalDate> = start..minOf(end, today)
+
+/** How many days are left after [today], or null if the challenge is not running. */
+fun Challenge.daysLeft(today: LocalDate): Long? = if (today in start..end) DAYS.between(today, end) else null
 
 /**
  * Where the progress should be [today], as a whole number. It rises evenly from

@@ -134,6 +134,21 @@ class ProgressTest {
     }
 
     @Test
+    fun `a challenge is finished when it is done or over`() {
+        assertFalse(workouts.isFinished(day("2027-12-31")))
+        assertTrue(workouts.isFinished(day("2028-01-01")))
+        assertTrue(workouts.withEntries(52 * ONE).isFinished(day("2027-06-14")))
+    }
+
+    @Test
+    fun `days left are counted without today`() {
+        assertEquals(200L, workouts.daysLeft(day("2027-06-14")))
+        assertEquals(0L, workouts.daysLeft(day("2027-12-31")))
+        assertNull(workouts.daysLeft(day("2026-12-31")))
+        assertNull(workouts.daysLeft(day("2028-01-01")))
+    }
+
+    @Test
     fun `entries are dated within the challenge and not in the future`() {
         assertTrue(day("2027-06-14") in workouts.entryDates(day("2027-06-14")))
         assertFalse(day("2027-06-15") in workouts.entryDates(day("2027-06-14")))

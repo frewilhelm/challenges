@@ -37,6 +37,52 @@
     <string name="date">Date</string>
     <string name="note">Note (optional)</string>
 
+    <!-- Screen of a challenge -->
+    <string name="back">Back</string>
+    <string name="more">More</string>
+    <string name="ends_today">ends today</string>
+    <plurals name="days_left">
+        <item quantity="one">%1$d day left</item>
+        <item quantity="other">%1$d days left</item>
+    </plurals>
+    <string name="log_one_button">Log 1</string>
+    <string name="log_other">Amount, date or note</string>
+    <string name="log_unit">Add %1$s</string>
+    <string name="log_late">Add a late entry</string>
+    <string name="mark_done_button">Mark as done</string>
+    <string name="mark_done_late">Done before the end</string>
+    <!-- Follows directly after the amount: "26 workouts by 30 June" -->
+    <string name="milestone_by">\u0020by %1$s</string>
+    <string name="milestone_reached">Reached</string>
+    <string name="milestone_overdue">Overdue</string>
+    <string name="milestone_to_go">%1$s to go</string>
+    <string name="entries">Entries</string>
+    <string name="entries_none">Nothing logged yet.</string>
+    <string name="entries_all">Show all %1$d</string>
+    <string name="entry_amount" translatable="false">+%1$s</string>
+    <string name="edit_entry">Edit entry</string>
+    <string name="entry_changed">Entry changed</string>
+    <string name="entry_deleted">Entry deleted</string>
+    <string name="delete">Delete</string>
+    <string name="delete_question">Delete this challenge?</string>
+    <string name="delete_text">%1$s will be deleted.</string>
+    <plurals name="delete_text_entries">
+        <item quantity="one">%1$s and its entry will be deleted.</item>
+        <item quantity="other">%1$s and its %2$d entries will be deleted.</item>
+    </plurals>
+    <string name="challenge_deleted">Challenge deleted</string>
+
+    <!-- Archive -->
+    <string name="archive">Archive</string>
+    <string name="archive_challenge">Archive: %1$s</string>
+    <string name="challenge_archived">%1$s: archived</string>
+    <string name="restore">Restore</string>
+    <string name="restore_challenge">Restore: %1$s</string>
+    <string name="challenge_restored">%1$s: restored</string>
+    <string name="archived">Archived</string>
+    <string name="archived_count">Archived (%1$d)</string>
+    <string name="archived_none">Nothing archived. Archived challenges get no reminders.</string>
+
     <!-- Form of a challenge -->
     <string name="new_challenge">New challenge</string>
     <string name="edit_challenge">Edit challenge</string>
