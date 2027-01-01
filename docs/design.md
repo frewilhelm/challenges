@@ -11,7 +11,7 @@ the [architecture](architecture.md) how it is built.
   Color and the bar only make it faster to see.
 - **Standard components.** The app uses Google's Material 3 wherever it can. It
   looks at home on the phone, supports dark mode and large text, and is less to
-  build. Only the marks on the progress bar are drawn by hand.
+  build. Only the progress bar is drawn by hand, because Google's has no marks.
 
 ## Start screen
 

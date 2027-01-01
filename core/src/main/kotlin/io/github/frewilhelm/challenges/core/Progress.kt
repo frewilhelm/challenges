@@ -76,3 +76,9 @@ fun Challenge.state(milestone: Milestone, today: LocalDate): MilestoneState = wh
     today > milestone.date -> MilestoneState.OVERDUE
     else -> MilestoneState.OPEN
 }
+
+/** The units for which the app asks for the amount. All others are counted one by one. */
+val MEASURED_UNITS = listOf("km", "hours", "pages")
+
+val Challenge.isMeasured: Boolean
+    get() = unit in MEASURED_UNITS

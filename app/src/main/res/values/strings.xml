@@ -1,5 +1,85 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Challenges</string>
+    <string name="app_name" translatable="false">Challenges</string>
+
+    <!-- Start screen -->
     <string name="no_challenges">No challenges yet.</string>
+    <string name="data_broken">Your data could not be read. The file was left as it is.</string>
+    <string name="data_too_new">Your data was saved by a newer version of this app. Install that version to use it.</string>
+
+    <!-- Progress. The number before this one is larger: "21 of 52 workouts" -->
+    <string name="of_target">\u0020of %1$s %2$s</string>
+    <string name="behind">%1$s behind</string>
+    <!-- Follows directly after "behind" -->
+    <string name="behind_pace">, should be %1$s by now</string>
+    <string name="on_track">On track</string>
+    <string name="ahead">%1$s ahead</string>
+    <string name="starts">Starts %1$s</string>
+    <string name="open_until">Not done yet, open until %1$s</string>
+    <string name="done">Done</string>
+    <string name="done_on">Done on %1$s</string>
+    <string name="not_reached">Not reached, ended %1$s</string>
+    <string name="last_entry">last: %1$s</string>
+    <string name="last_entry_today">last: today</string>
+    <string name="no_entry">nothing logged yet</string>
+
+    <!-- Logging -->
+    <string name="plus_one" translatable="false">+1</string>
+    <string name="log_one">Log 1: %1$s</string>
+    <string name="log_amount">Add an amount: %1$s</string>
+    <string name="mark_done">Mark as done: %1$s</string>
+    <string name="logged_one">Logged 1. %1$s</string>
+    <string name="logged_amount">Added. %1$s</string>
+    <string name="marked_done">%1$s: done</string>
+    <string name="new_entry">New entry</string>
+    <string name="amount">Amount</string>
+    <string name="amount_in">Amount (%1$s)</string>
+    <string name="date">Date</string>
+    <string name="note">Note (optional)</string>
+
+    <!-- Form of a challenge -->
+    <string name="new_challenge">New challenge</string>
+    <string name="edit_challenge">Edit challenge</string>
+    <string name="name">Name</string>
+    <string name="target">Target</string>
+    <string name="unit">Unit</string>
+    <string name="unit_own">Own word</string>
+    <string name="unit_km" translatable="false">km</string>
+    <string name="unit_hours">hours</string>
+    <string name="unit_pages">pages</string>
+    <string name="unit_own_label">What you count (optional)</string>
+    <string name="unit_own_hint">Such as books or workouts</string>
+    <string name="start">Start</string>
+    <string name="end">End</string>
+    <string name="milestones">Milestones</string>
+    <string name="milestone_date">By</string>
+    <string name="add_milestone">Add milestone</string>
+    <string name="remove_milestone">Remove milestone %1$d</string>
+    <string name="challenge_created">Challenge created</string>
+    <string name="challenge_changed">Changes saved</string>
+
+    <!-- Problems with the input -->
+    <string name="problem_name">Enter a name.</string>
+    <string name="problem_too_long">This is too long.</string>
+    <string name="problem_number">Enter a number above 0.</string>
+    <string name="problem_too_high">This number is too high.</string>
+    <string name="problem_no_date">Pick a date.</string>
+    <string name="problem_date">This date is not possible.</string>
+    <string name="problem_before_start">Must not be before the start.</string>
+    <string name="problem_milestone_date">Must be between start and end.</string>
+    <string name="problem_milestone_taken">There is already a milestone on this day.</string>
+    <string name="problem_milestone_target">Must be below the target.</string>
+    <string name="problem_milestone_order">Must be higher than the milestone before it.</string>
+
+    <!-- General -->
+    <string name="ok">OK</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="close">Close</string>
+    <string name="undo">Undo</string>
+    <string name="could_not_save">This could not be saved. Is there enough free space on the phone?</string>
+    <string name="discard_question">Discard changes?</string>
+    <string name="discard_text">What you changed here has not been saved.</string>
+    <string name="discard">Discard</string>
+    <string name="keep_editing">Keep editing</string>
 </resources>
