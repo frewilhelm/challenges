@@ -59,6 +59,8 @@ fun StartScreen(
     listState: LazyListState,
     onNew: () -> Unit,
     onOpenArchive: () -> Unit,
+    onExport: () -> Unit,
+    onImport: () -> Unit,
     onOpen: (Challenge) -> Unit,
     onLog: (Challenge) -> Unit,
     onArchive: (Challenge) -> Unit,
@@ -85,16 +87,22 @@ fun StartScreen(
                 IconButton(onClick = onNew) {
                     Icon(painterResource(R.drawable.ic_add), stringResource(R.string.new_challenge))
                 }
-                MoreMenu(stringResource(R.string.archived_count, archivedCount) to onOpenArchive)
+                MoreMenu(
+                    stringResource(R.string.archived_count, archivedCount) to onOpenArchive,
+                    stringResource(R.string.export) to onExport,
+                    stringResource(R.string.import_) to onImport,
+                )
             }
         }
         when {
-            problem != null -> Text(
-                text = stringResource(
-                    if (problem == ReadResult.TooNew) R.string.data_too_new else R.string.data_broken,
-                ),
-                modifier = Modifier.padding(16.dp),
-            )
+            // No import here, because it would replace data that is fine
+            problem == ReadResult.TooNew -> Text(stringResource(R.string.data_too_new), Modifier.padding(16.dp))
+            problem != null -> Column(Modifier.padding(16.dp)) {
+                Text(stringResource(R.string.data_broken))
+                Button(onClick = onImport, modifier = Modifier.fillMaxWidth().padding(top = 16.dp)) {
+                    Text(stringResource(R.string.import_))
+                }
+            }
             challenges.isEmpty() -> Column(Modifier.padding(16.dp)) {
                 Text(stringResource(R.string.no_challenges), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Button(onClick = onNew, modifier = Modifier.fillMaxWidth().padding(top = 16.dp)) {

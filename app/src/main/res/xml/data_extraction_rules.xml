@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <!-- The backup to the Google account, only if Google cannot read it -->
+    <cloud-backup disableIfNoEncryptionCapabilities="true">
+        <include domain="file" path="challenges.json" />
+    </cloud-backup>
+    <!-- Setting up a new phone directly from the old one -->
+    <device-transfer>
+        <include domain="file" path="challenges.json" />
+    </device-transfer>
+</data-extraction-rules>

@@ -2,7 +2,7 @@
 <resources>
     <!-- Start screen -->
     <string name="no_challenges">Noch keine Challenges.</string>
-    <string name="data_broken">Deine Daten konnten nicht gelesen werden. Die Datei wurde nicht verändert.</string>
+    <string name="data_broken">Deine Daten konnten nicht gelesen werden. Die Datei wurde nicht verändert. Wenn du einen Export hast, kannst du ihn importieren.</string>
     <string name="data_too_new">Deine Daten wurden mit einer neueren Version dieser App gespeichert. Installiere diese Version, um sie zu verwenden.</string>
 
     <!-- Progress. The number before this one is larger: "21 of 52 workouts" -->
@@ -111,6 +111,19 @@
     <string name="problem_milestone_taken">An diesem Tag gibt es schon einen Meilenstein.</string>
     <string name="problem_milestone_target">Muss unter dem Ziel liegen.</string>
     <string name="problem_milestone_order">Muss höher sein als der Meilenstein davor.</string>
+
+    <!-- Export and import -->
+    <string name="export">Exportieren</string>
+    <string name="exported">Exportiert. Die Datei ist nicht verschlüsselt.</string>
+    <string name="export_failed">Die Datei konnte nicht geschrieben werden.</string>
+    <string name="import_">Importieren</string>
+    <string name="import_question">Alle Daten ersetzen?</string>
+    <string name="import_text">Alles in der App wird durch den Inhalt der Datei ersetzt. Challenges jetzt: %1$d. In der Datei: %2$d.</string>
+    <string name="import_text_broken">Die Daten, die nicht gelesen werden konnten, werden durch den Inhalt der Datei ersetzt. Challenges in der Datei: %1$d.</string>
+    <string name="import_replace">Ersetzen</string>
+    <string name="imported">Importiert</string>
+    <string name="import_broken">Diese Datei konnte nicht gelesen werden. Ist es ein Export dieser App? Es wurde nichts geändert.</string>
+    <string name="import_too_new">Diese Datei stammt aus einer neueren Version dieser App. Es wurde nichts geändert.</string>
 
     <!-- General -->
     <string name="ok">OK</string>
